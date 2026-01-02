@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KasiKapital | Fund Your Fire 🔥</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #004d40;
+            --accent: #FFC107;
+            --dark: #121212;
+            --light: #F8F9FA;
+            --shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+        body { font-family: 'Outfit', sans-serif; line-height: 1.6; color: var(--dark); margin: 0; background: var(--light); overflow-x: hidden; }
+        h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; font-weight: 700; line-height: 1.1; margin-top: 0; }
+        
+        /* Navigation */
+        nav { position: fixed; top: 0; width: 100%; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); z-index: 1000; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--secondary); text-decoration: none; }
+        .logo span { color: var(--primary); }
+        .nav-links a { text-decoration: none; color: var(--dark); margin-left: 2rem; font-weight: 600; transition: color 0.3s; cursor: pointer; }
+        .nav-links a:hover { color: var(--primary); }
+        .btn-nav { background: var(--secondary); color: white !important; padding: 0.6rem 1.8rem; border-radius: 50px; transition: transform 0.2s; border: none; font-family: 'Outfit', sans-serif; font-weight: 600; font-size: 1rem; cursor: pointer; }
+        .btn-nav:hover { transform: scale(1.05); }
+
+        /* Hero */
+        .hero { position: relative; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(-45deg, #004d40, #00695c, #FF6B35, #E65100); background-size: 400% 400%; animation: gradientBG 15s ease infinite; color: white; text-align: center; padding: 6rem 1rem 4rem; }
+        .hero-content { max-width: 900px; animation: slideUp 1s ease-out; position: relative; z-index: 2; }
+        h1 { font-size: clamp(3rem, 6vw, 5rem); margin-bottom: 1.5rem; letter-spacing: -2px; }
+        .hero p { font-size: 1.2rem; max-width: 600px; margin: 0 auto 2.5rem; opacity: 0.95; }
+
+        /* Buttons */
+        .btn { padding: 1rem 2.5rem; border-radius: 50px; font-weight: 700; text-decoration: none; transition: transform 0.2s; cursor: pointer; border: none; font-size: 1rem; display: inline-block; }
+        .btn-primary { background: white; color: var(--primary); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+        .btn-primary:hover { transform: translateY(-3px); }
+        .btn-outline { background: transparent; border: 2px solid white; color: white; margin-left: 1rem; }
+        .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+        /* Sections & Layout */
+        .section { padding: 5rem 1rem; }
+        .container { max-width: 1200px; margin: auto; }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; }
+        .feature-card { background: white; padding: 2rem; border-radius: 20px; transition: all 0.3s ease; border: 1px solid #eee; display: flex; flex-direction: column; align-items: flex-start; }
+        .feature-card:hover { transform: translateY(-10px); box-shadow: var(--shadow); border-color: var(--primary); }
+        .icon-box { width: 60px; height: 60px; background: rgba(255, 107, 53, 0.1); border-radius: 15px; display: flex; align-items: center; justify-content: center; color: var(--primary); font-size: 1.5rem; margin-bottom: 1.5rem; }
+
+        /* Credibility Bar */
+        .cred-bar { background: white; padding: 1.5rem 0; border-bottom: 1px solid #eee; }
+        .cred-logos { display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; opacity: 0.6; filter: grayscale(100%); }
+        .cred-logos h3 { margin: 0; color: #555; font-size: 1.2rem; }
+
+        /* Calculator */
+        .calculator-box { background: white; padding: 3rem; border-radius: 20px; box-shadow: var(--shadow); max-width: 800px; margin: 0 auto; position: relative; z-index: 10; }
+        .slider { -webkit-appearance: none; width: 100%; height: 10px; border-radius: 5px; background: #ddd; outline: none; margin: 2rem 0; }
+        .slider::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; border-radius: 50%; background: var(--primary); cursor: pointer; box-shadow: 0 0 10px rgba(255, 107, 53, 0.5); }
+        .calc-results { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; text-align: center; }
+        .calc-val { font-size: 2.5rem; color: var(--secondary); font-weight: 700; font-family: 'Space Grotesk'; }
+
+        /* Split Grid */
+        .split-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 4rem; }
+        .split-card { background: white; padding: 2.5rem; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); border-left: 5px solid var(--primary); }
+        .list-item { display: flex; align-items: flex-start; margin-bottom: 1.5rem; }
+        .list-item i { font-size: 1.2rem; margin-right: 1rem; margin-top: 5px; }
+
+        /* Stats & Testimonials */
+        .stats-bar { background: var(--dark); padding: 4rem 1rem; color: white; text-align: center; margin-top: 4rem; }
+        .stats-grid { display: flex; justify-content: space-around; flex-wrap: wrap; max-width: 1000px; margin: auto; }
+        .stat-item h2 { font-size: 3.5rem; margin-bottom: 0.5rem; color: var(--primary); }
+        .quote-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .quote-card { background: white; padding: 2.5rem; border-radius: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+
+        /* FAQ & Footer */
+        .faq-box { max-width: 800px; margin: auto; }
+        details { background: white; margin-bottom: 1rem; padding: 1.5rem; border-radius: 15px; border: 1px solid #eee; cursor: pointer; transition: all 0.3s; }
+        details:hover { border-color: var(--primary); }
+        summary { font-weight: 700; display: flex; justify-content: space-between; align-items: center; list-style: none; }
+        footer { background: var(--dark); color: #888; padding: 4rem 1rem 2rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; max-width: 1200px; margin: auto; margin-bottom: 3rem; }
+        .footer-col a { color: #888; text-decoration: none; cursor: pointer; }
+        .footer-col a:hover { color: var(--primary); }
+        .footer-col ul { list-style: none; padding: 0; }
+
+        /* Floating Button */
+        .float-wa { position: fixed; width: 60px; height: 60px; bottom: 30px; right: 30px; background-color: #25d366; color: white; border-radius: 50px; text-align: center; font-size: 30px; box-shadow: 2px 2px 10px rgba(0,0,0,0.2); z-index: 1000; display: flex; align-items: center; justify-content: center; transition: transform 0.3s; text-decoration: none; }
+        .float-wa:hover { transform: scale(1.1); background-color: #1ebe57; }
+
+        /* Animations */
+        @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes gradientBG { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Modal Styles */
+        .modal-overlay { display: none; position: fixed; z-index: 99999; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.85); backdrop-filter: blur(5px); align-items: center; justify-content: center; overflow-y: auto; }
+        .modal-content { background-color: white; padding: 2.5rem; border-radius: 20px; width: 90%; max-width: 450px; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.5); animation: zoomIn 0.3s ease; text-align: center; margin: 2rem 0; }
+        .close-modal { position: absolute; top: 15px; right: 20px; font-size: 30px; font-weight: bold; color: #aaa; cursor: pointer; }
+        @keyframes zoomIn { from {transform: scale(0.8); opacity: 0;} to {transform: scale(1); opacity: 1;} }
+
+        /* Demo Specific Styles */
+        .progress-container { width: 100%; background-color: #e0e0e0; border-radius: 50px; margin: 10px 0; height: 10px; overflow: hidden; }
+        .progress-bar { height: 100%; background-color: var(--primary); width: 0%; transition: width 0.5s ease; }
+        .step-item { display: flex; justify-content: space-between; margin-bottom: 10px; color: #555; font-weight: bold; }
+        .check-icon { color: #4CAF50; opacity: 0; transition: opacity 0.3s; }
+        
+        .chart-container { display: flex; align-items: flex-end; justify-content: space-around; height: 200px; border-bottom: 2px solid #ddd; padding-bottom: 5px; margin-top: 2rem; }
+        .bar { width: 40px; background: linear-gradient(to top, var(--primary), #FF8C00); height: 0%; transition: height 1s ease; border-radius: 5px 5px 0 0; position: relative; }
+        .bar-label { position: absolute; bottom: -25px; left: 0; width: 100%; text-align: center; font-size: 0.8rem; color: #666; }
+        .bar-value { position: absolute; top: -30px; width: 100%; text-align: center; font-weight: bold; font-size: 0.8rem; opacity: 0; transition: opacity 0.5s 1s; color: var(--secondary); }
+        
+        /* Investor List Styles */
+        .investor-card { background: #f9f9f9; padding: 10px; border-radius: 10px; margin-bottom: 10px; border-left: 4px solid #ddd; display: flex; justify-content: space-between; align-items: center; text-align: left; }
+        .investor-name { font-weight: bold; color: #333; }
+        .match-score { font-size: 0.8rem; }
+
+        /* Form Input Styles */
+        .form-input { width: 100%; padding: 12px; margin-bottom: 15px; border: 1px solid #ddd; border-radius: 8px; font-family: 'Outfit', sans-serif; }
+        .file-upload-box { border: 2px dashed #ccc; padding: 20px; border-radius: 10px; margin-bottom: 15px; color: #666; cursor: pointer; transition: 0.3s; }
+        .file-upload-box:hover { border-color: var(--primary); color: var(--primary); background: #fff5f0; }
+
+        /* Legal Modal Scroll Text */
+        .legal-scroll { text-align: left; max-height: 400px; overflow-y: auto; padding-right: 10px; color: #555; font-size: 0.9rem; margin-top: 1rem; border-top: 1px solid #eee; padding-top: 1rem; }
+        .legal-scroll h4 { color: var(--secondary); margin-top: 1rem; margin-bottom: 0.5rem; }
+
+        /* Video Modal Specific */
+        .video-content { padding: 0; background: black; max-width: 800px; overflow: hidden; }
+        .video-wrapper { position: relative; padding-bottom: 56.25%; /* 16:9 ratio */ height: 0; }
+        .video-wrapper iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+        .close-video { color: white; right: 10px; top: -40px; z-index: 100000; font-size: 40px; }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            h1 { font-size: 2.5rem; }
+            .calc-results { grid-template-columns: 1fr; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#" class="logo">Kasi<span>Kapital</span></a>
+        <div class="nav-links">
+            <a href="#calculator">Calculator</a>
+            <a href="#how-it-works">How it Works</a>
+            <a href="#features">Features</a>
+            <a href="#stories">Stories</a>
+            <button onclick="openRealSignup()" class="btn-nav">Get Funded</button>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Unlock Your Hustle <br> <span style="color: #FFD54F;">Township Titans</span></h1>
+            <p>The first AI-powered matchmaker connecting township businesses with investors who get the vibe.</p>
+            <div style="margin-top: 2rem;">
+                <button class="btn btn-primary" onclick="openRealSignup()">Join the Hustle</button>
+                <button class="btn btn-outline" onclick="openVideoModal()">Watch Video <i class="fas fa-play-circle"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="cred-bar">
+        <div class="container">
+            <p style="text-align: center; color: #999; font-size: 0.8rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 1rem; text-transform: uppercase;">Trusted by hustlers & featured in</p>
+            <div class="cred-logos">
+                <h3>Sowetan</h3>
+                <h3>TechCentral</h3>
+                <h3>702</h3>
+                <h3>eNCA</h3>
+                <h3>VentureBurn</h3>
+            </div>
+        </div>
+    </div>
+
+    <section id="calculator" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span>The Money Tool</span>
+                <h2>How much fire can you fund?</h2>
+            </div>
+            <div class="calculator-box reveal">
+                <label style="font-weight: 700; color: var(--dark);">Monthly Revenue: <span id="revDisplay" style="color: var(--primary);">R 50,000</span></label>
+                <input type="range" min="5000" max="200000" value="50000" step="5000" class="slider" id="revenueRange">
+                <div class="calc-results">
+                    <div>
+                        <p style="margin: 0; color: #888; font-size: 0.9rem;">Estimated Funding</p>
+                        <div class="calc-val" id="fundingAmount" style="color: var(--primary);">R 150,000</div>
+                    </div>
+                    <div>
+                        <p style="margin: 0; color: #888; font-size: 0.9rem;">Avg. Match Time</p>
+                        <div class="calc-val" style="color: var(--secondary);">48 Hrs</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="section-header reveal">
+                <span>The Reality</span>
+                <h2>The Grind vs. The Growth</h2>
+            </div>
+            <div class="split-grid">
+                <div class="split-card reveal">
+                    <h3>🚫 The Old Way</h3>
+                    <div class="list-item"><i class="fas fa-times-circle" style="color: #e53935;"></i> <span style="margin-left: 10px;">Banks asking for paperwork you don't have.</span></div>
+                    <div class="list-item"><i class="fas fa-times-circle" style="color: #e53935;"></i> <span style="margin-left: 10px;">"City" investors who don't understand the Kasi economy.</span></div>
+                </div>
+                <div class="split-card reveal" style="border-left-color: var(--secondary);">
+                    <h3>✅ The KasiKapital Way</h3>
+                    <div class="list-item"><i class="fas fa-check-circle" style="color: #43a047;"></i> <span style="margin-left: 10px;">AI matches in 24 hours based on revenue, not suits.</span></div>
+                    <div class="list-item"><i class="fas fa-check-circle" style="color: #43a047;"></i> <span style="margin-left: 10px;">Video pitches: Sell your story, not your spreadsheet.</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="section" style="background: white;">
+        <div class="container">
+            <div class="section-header reveal">
+                <span>Why Us?</span>
+                <h2>Tools Built for Hustlers</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="icon-box"><i class="fas fa-bolt"></i></div>
+                    <h3>Quick Profile Setup</h3>
+                    <p>Upload your story in minutes. Snap your revenue, record a 1-min vid, and you're live.</p>
+                    <button onclick="openProfileModal()" style="margin-top: auto; background: var(--secondary); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.3s;">See How It Works <i class="fas fa-eye"></i></button>
+                </div>
+
+                <div class="feature-card reveal">
+                    <div class="icon-box"><i class="fas fa-robot"></i></div>
+                    <h3>Smart AI Matching</h3>
+                    <p>Our bot connects you to funders who specifically want food stalls, tech vibes, or beauty.</p>
+                    <button onclick="openAIModal()" style="margin-top: auto; background: var(--secondary); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.3s;">Try AI Demo <i class="fas fa-arrow-right"></i></button>
+                </div>
+                
+                <div class="feature-card reveal">
+                    <div class="icon-box"><i class="fas fa-chart-line"></i></div>
+                    <h3>Impact Tracker</h3>
+                    <p>Watch your revenue soar. We track jobs created so you can flex your wins to investors.</p>
+                    <button onclick="openImpactModal()" style="margin-top: auto; background: var(--secondary); color: white; border: none; padding: 0.6rem 1.2rem; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.3s;">View Sample Report <i class="fas fa-chart-bar"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-bar" id="statsSection">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h2 class="counter" data-target="540">0</h2>
+                <p>Businesses Funded</p>
+            </div>
+            <div class="stat-item">
+                <h2 class="counter" data-target="12">0</h2>
+                <p>Million Rands Flowing</p>
+            </div>
+            <div class="stat-item">
+                <h2 class="counter" data-target="98">0</h2>
+                <p>% Repayment Rate</p>
+            </div>
+        </div>
+    </div>
+
+    <section id="stories" class="section">
+        <div class="container">
+            <div class="section-header reveal">
+                <span>Success Stories</span>
+                <h2>Hustlers Who Leveled Up</h2>
+            </div>
+            <div class="quote-grid">
+                <div class="quote-card reveal">
+                    <p>"Turned my hair salon into a chain—KasiKapital made the diaspora dollars flow easy! No bank headaches."</p>
+                    <div style="margin-top: 1rem; font-weight: bold; color: var(--secondary);">— Nomsa, Khayelitsha</div>
+                </div>
+                <div class="quote-card reveal">
+                    <p>"From street food to franchise. Matches hit in days. Real growth, real gratitude. Keep pushing!"</p>
+                    <div style="margin-top: 1rem; font-weight: bold; color: var(--secondary);">— Thabo, Soweto</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="section" style="background: white;">
+        <div class="container faq-box">
+            <div class="section-header reveal">
+                <span>Got Questions?</span>
+                <h2>We Keep It Transparent</h2>
+            </div>
+            <details class="reveal"><summary>Do I need a formal business plan?</summary><p>No! Just your revenue history and a 1-minute video.</p></details>
+            <details class="reveal"><summary>Is this a loan or equity?</summary><p>We offer both. You choose: loan with interest or % ownership.</p></details>
+            <details class="reveal"><summary>How fast is the money released?</summary><p>Once matched and signed, funds release within 48 hours.</p></details>
+        </div>
+    </section>
+
+    <footer id="signup">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo" style="color: white;">Kasi<span>Kapital</span></a>
+                <p style="margin-top: 1rem;">Powered by township fire.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li><a onclick="openRealSignup()">For Startups</a></li>
+                    <li><a onclick="openInvestorModal()">For Investors</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a onclick="openPrivacy()">Privacy Policy</a></li>
+                    <li><a onclick="openTerms()">Terms of Service</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <button class="btn btn-primary" style="width: 100%;" onclick="openRealSignup()">Download App</button>
+            </div>
+        </div>
+        <div style="text-align: center; border-top: 1px solid #333; padding-top: 2rem;">
+            <p>&copy; 2026 KasiKapital. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/27740544802" target="_blank" class="float-wa" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <div id="videoModal" class="modal-overlay">
+        <div class="modal-content video-content">
+            <span class="close-modal close-video" onclick="closeVideoModal()">&times;</span>
+            <div class="video-wrapper">
+                <iframe id="promoVideo" src="" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <div id="aiModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeAIModal()">&times;</span>
+            
+            <div id="aiStep1">
+                <h3 style="color: var(--secondary); margin-bottom: 1rem;">Find Your Match 🤖</h3>
+                <p style="margin-bottom: 1.5rem;">Tell the AI what you do:</p>
+                <select id="bizType" style="width: 100%; padding: 12px; border-radius: 8px; border: 1px solid #ccc; margin-bottom: 1.5rem; font-size: 1rem;">
+                    <option value="food">🍔 Kasi Food / Catering</option>
+                    <option value="tech">💻 Tech / Digital Services</option>
+                    <option value="beauty">💅 Beauty / Salon</option>
+                    <option value="retail">👕 Retail / Spaza</option>
+                </select>
+                <button onclick="runAIDemo()" style="background: var(--primary); color: white; width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 1rem;">Scan for Investors</button>
+            </div>
+            
+            <div id="aiStep2" style="display: none;">
+                <i class="fas fa-circle-notch fa-spin" style="font-size: 4rem; color: var(--primary); margin-bottom: 1.5rem;"></i>
+                <h4 style="margin-bottom: 0.5rem;">Analyzing Data...</h4>
+                <p id="aiLog" style="font-size: 0.9rem; color: #666;">Connecting to database...</p>
+            </div>
+            
+            <div id="aiStep3" style="display: none;">
+                <div style="font-size: 5rem; margin-bottom: 0.5rem;">🎉</div>
+                <h3 style="color: #2E7D32; font-size: 2rem;">Match Found!</h3>
+                <p>We found <strong>3 Investors</strong> interested in <span id="matchType" style="font-weight: bold; color: var(--primary);">your business</span>.</p>
+                <div style="background: #f1f8e9; padding: 1rem; border-radius: 10px; margin: 1.5rem 0; text-align: left; border: 1px solid #c8e6c9;">
+                    <div style="font-weight: bold; color: #1b5e20;">Top Match: <span style="float:right;">98% Match</span></div>
+                    <div style="color: #333;">Soweto Ventures</div>
+                </div>
+                <button onclick="viewInvestorList()" style="background: var(--secondary); color: white; width: 100%; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">View Details</button>
+            </div>
+
+            <div id="aiStep4" style="display: none; text-align: left;">
+                <h3 style="color: var(--secondary); text-align: center; margin-bottom: 1rem;">Your Top Matches</h3>
+                
+                <div class="investor-card" style="border-left: 4px solid #4CAF50;">
+                    <div><div class="investor-name">Soweto Ventures</div><div class="match-score" style="color: #4CAF50;">98% Match • <span class="dynamic-cat">Business</span></div></div>
+                    <button onclick="this.innerText='Sent!'" style="background: var(--primary); color: white; border: none; padding: 5px 15px; border-radius: 5px; cursor: pointer;">Connect</button>
+                </div>
+
+                <div class="investor-card" style="border-left: 4px solid #FFC107;">
+                    <div><div class="investor-name">Jozi Angels</div><div class="match-score" style="color: #FFC107;">85% Match • <span class="dynamic-cat">Business</span></div></div>
+                    <button onclick="this.innerText='Sent!'" style="background: var(--primary); color: white; border: none; padding: 5px 15px; border-radius: 5px; cursor: pointer;">Connect</button>
+                </div>
+
+                <div class="investor-card" style="border-left: 4px solid #999;">
+                    <div><div class="investor-name">eKasi Fund</div><div class="match-score" style="color: #666;">72% Match • <span class="dynamic-cat">Business</span></div></div>
+                    <button onclick="this.innerText='Sent!'" style="background: var(--primary); color: white; border: none; padding: 5px 15px; border-radius: 5px; cursor: pointer;">Connect</button>
+                </div>
+
+                <button onclick="closeAIModal()" style="width: 100%; padding: 10px; background: #ddd; border: none; border-radius: 5px; margin-top: 10px; cursor: pointer; color: #333; font-weight: bold;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="profileModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeProfileModal()">&times;</span>
+            <h3 style="color: var(--secondary);">Profile Setup Demo</h3>
+            <p style="color: #666; margin-bottom: 2rem;">Watch how fast you can go live!</p>
+
+            <div class="step-item">
+                <span>1. Snap Revenue (Bank/POS)</span>
+                <i id="check1" class="fas fa-check-circle check-icon"></i>
+            </div>
+            <div class="progress-container"><div id="bar1" class="progress-bar"></div></div>
+
+            <div class="step-item" style="margin-top: 1.5rem;">
+                <span>2. Record 1-min Pitch</span>
+                <i id="check2" class="fas fa-check-circle check-icon"></i>
+            </div>
+            <div class="progress-container"><div id="bar2" class="progress-bar"></div></div>
+
+            <div id="profileSuccess" style="display: none; margin-top: 2rem; animation: slideUp 0.5s;">
+                <h2 style="color: var(--primary);">You are Live! 🚀</h2>
+                <p>Total time: <strong>58 seconds</strong></p>
+                <button onclick="openRealSignup()" class="btn-primary" style="margin-top: 1rem; border: none;">Start Real Profile</button>
+            </div>
+            <button id="startDemoBtn" onclick="runProfileDemo()" style="margin-top: 2rem; background: var(--secondary); color: white; padding: 1rem 2rem; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; width: 100%;">Start Speed Demo</button>
+        </div>
+    </div>
+
+    <div id="impactModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeImpactModal()">&times;</span>
+            <h3 style="color: var(--secondary);">Your Growth Dashboard 📈</h3>
+            <p style="color: #666;">Track your hustle in real-time.</p>
+
+            <div class="chart-container">
+                <div class="bar" id="barA"><span class="bar-value">R10k</span><span class="bar-label">Mnth 1</span></div>
+                <div class="bar" id="barB"><span class="bar-value">R25k</span><span class="bar-label">Mnth 2</span></div>
+                <div class="bar" id="barC"><span class="bar-value">R60k</span><span class="bar-label">Mnth 3</span></div>
+                <div class="bar" id="barD"><span class="bar-value">R120k</span><span class="bar-label">Mnth 4</span></div>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-top: 2.5rem; background: #f9f9f9; padding: 1rem; border-radius: 10px;">
+                <div style="text-align: center;">
+                    <div style="font-size: 0.8rem; color: #888;">Jobs Created</div>
+                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--secondary);" id="jobCount">0</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 0.8rem; color: #888;">Investor Flex</div>
+                    <div style="font-size: 1.5rem; font-weight: bold; color: var(--primary);">High 🔥</div>
+                </div>
+            </div>
+            <button onclick="closeImpactModal()" class="btn-primary" style="margin-top: 1.5rem; border: none; width: 100%;">Close Report</button>
+        </div>
+    </div>
+
+    <div id="realSignupModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeRealSignup()">&times;</span>
+            
+            <div id="signupForm">
+                <h2 style="color: var(--secondary); margin-bottom: 0.5rem;">Join KasiKapital</h2>
+                <p style="margin-bottom: 2rem; color: #666;">Get funded in 48 hours. No paperwork.</p>
+
+                <input type="text" placeholder="Business Name" class="form-input">
+                <input type="tel" placeholder="Phone Number" class="form-input">
+                
+                <div class="file-upload-box">
+                    <i class="fas fa-file-invoice-dollar" style="font-size: 1.5rem; display: block; margin-bottom: 5px;"></i>
+                    <span>Upload Revenue (PDF/Image)</span>
+                </div>
+
+                <div class="file-upload-box">
+                    <i class="fas fa-video" style="font-size: 1.5rem; display: block; margin-bottom: 5px;"></i>
+                    <span>Upload 1-min Pitch</span>
+                </div>
+
+                <button onclick="submitRealSignup()" class="btn-primary" style="width: 100%; border: none; margin-top: 1rem;">Launch Business 🚀</button>
+            </div>
+
+            <div id="signupSuccess" style="display: none; padding: 2rem 0;">
+                <div style="font-size: 5rem; margin-bottom: 1rem;">🙌</div>
+                <h2 style="color: var(--primary);">You're In!</h2>
+                <p>Welcome to the family. Our AI is analyzing your pitch now.</p>
+                <button onclick="closeRealSignup()" class="btn-primary" style="margin-top: 2rem; border: none; width: 100%;">Go to Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="investorModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeInvestorModal()">&times;</span>
+            
+            <div id="investorForm">
+                <h2 style="color: var(--secondary);">Invest in the Future</h2>
+                <p style="margin-bottom: 1.5rem; color: #666;">Access high-growth township opportunities.</p>
+
+                <input type="text" placeholder="Investor Name / Fund" class="form-input">
+                <input type="email" placeholder="Email Address" class="form-input">
+                
+                <select class="form-input">
+                    <option>Investment Capacity</option>
+                    <option>R50k - R250k</option>
+                    <option>R250k - R1M</option>
+                    <option>R1M+</option>
+                </select>
+
+                <button onclick="submitInvestor()" class="btn-primary" style="width: 100%; border: none; margin-top: 1rem;">Request Access</button>
+            </div>
+
+            <div id="investorSuccess" style="display: none; padding: 2rem 0;">
+                <div style="font-size: 4rem; margin-bottom: 1rem;">🤝</div>
+                <h2 style="color: var(--secondary);">Request Received</h2>
+                <p>Our team will verify your accreditation and contact you shortly.</p>
+                <button onclick="closeInvestorModal()" class="btn-primary" style="margin-top: 2rem; border: none; width: 100%;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="privacyModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closePrivacy()">&times;</span>
+            <h3 style="color: var(--secondary);">Privacy Policy</h3>
+            <div class="legal-scroll">
+                <h4>1. Introduction</h4>
+                <p>KasiKapital is committed to protecting your personal information. We comply with the Protection of Personal Information Act (POPIA) of South Africa.</p>
+                <h4>2. Information Collection</h4>
+                <p>We collect your business name, revenue data, and video pitches solely for the purpose of matching you with investors.</p>
+                <h4>3. Data Security</h4>
+                <p>All data is encrypted. Your financial documents are only visible to matched investors after you approve the connection.</p>
+                <h4>4. Third Parties</h4>
+                <p>We do not sell your data to advertisers. Data is shared only with registered investors on our platform.</p>
+            </div>
+            <button onclick="closePrivacy()" class="btn-primary" style="margin-top: 1rem; border: none; width: 100%;">I Understand</button>
+        </div>
+    </div>
+
+    <div id="termsModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeTerms()">&times;</span>
+            <h3 style="color: var(--secondary);">Terms of Service</h3>
+            <div class="legal-scroll">
+                <h4>1. Eligibility</h4>
+                <p>You must be a registered business or sole trader operating in South Africa to use KasiKapital.</p>
+                <h4>2. User Conduct</h4>
+                <p>You agree to provide accurate revenue data. Falsifying financial records will result in an immediate ban.</p>
+                <h4>3. Fees</h4>
+                <p>Joining is free. KasiKapital charges a 2% success fee only when you successfully secure funding.</p>
+                <h4>4. Liability</h4>
+                <p>KasiKapital is a matching platform. We are not responsible for the outcome of investment deals between you and investors.</p>
+            </div>
+            <button onclick="closeTerms()" class="btn-primary" style="margin-top: 1rem; border: none; width: 100%;">I Agree</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. SCROLL SCRIPT
+        function scrollToSection(id) { document.getElementById(id).scrollIntoView({ behavior: 'smooth' }); }
+
+        // 2. CALCULATOR LOGIC
+        const slider = document.getElementById('revenueRange');
+        const output = document.getElementById('fundingAmount');
+        const revDisplay = document.getElementById('revDisplay');
+        if(slider) {
+            slider.oninput = function() {
+                revDisplay.innerHTML = "R " + parseInt(this.value).toLocaleString();
+                output.innerHTML = "R " + (this.value * 3).toLocaleString();
+            }
+        }
+
+        // 3. STATS TICKER
+        let statsSection = document.getElementById('statsSection');
+        let hasAnimated = false;
+        const statsObserver = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting && !hasAnimated) {
+                hasAnimated = true;
+                document.querySelectorAll('.counter').forEach(counter => {
+                    const target = +counter.getAttribute('data-target');
+                    const updateCount = () => {
+                        const count = +counter.innerText;
+                        const inc = target / 100;
+                        if (count < target) { counter.innerText = Math.ceil(count + inc); setTimeout(updateCount, 20); } 
+                        else { counter.innerText = target + (target === 12 ? "M+" : "+"); }
+                    }; updateCount();
+                });
+            }
+        }, { threshold: 0.5 });
+        if(statsSection) statsObserver.observe(statsSection);
+
+        // 4. VIDEO MODAL LOGIC
+        function openVideoModal() {
+            document.getElementById('videoModal').style.display = 'flex';
+            document.getElementById('promoVideo').src = "https://www.youtube.com/embed/LXb3EKWsInQ?autoplay=1";
+        }
+        function closeVideoModal() {
+            document.getElementById('videoModal').style.display = 'none';
+            document.getElementById('promoVideo').src = "";
+        }
+
+        // 5. AI DEMO LOGIC
+        function openAIModal() {
+            document.getElementById('aiModal').style.display = "flex";
+            document.getElementById('aiStep1').style.display = "block";
+            document.getElementById('aiStep2').style.display = "none";
+            document.getElementById('aiStep3').style.display = "none";
+            document.getElementById('aiStep4').style.display = "none";
+        }
+        function closeAIModal() { document.getElementById('aiModal').style.display = "none"; }
+        
+        function runAIDemo() {
+            document.getElementById('aiStep1').style.display = "none";
+            document.getElementById('aiStep2').style.display = "block";
+            const logs = document.getElementById('aiLog');
+            setTimeout(() => { logs.innerText = "Scanning credit history..."; }, 1000);
+            setTimeout(() => { logs.innerText = "Checking investor preferences..."; }, 2000);
+            setTimeout(() => {
+                document.getElementById('aiStep2').style.display = "none";
+                document.getElementById('aiStep3').style.display = "block";
+                const selection = document.getElementById('bizType');
+                const selectedText = selection.options[selection.selectedIndex].text;
+                const category = selectedText.split(' ')[1] || "Business";
+                document.getElementById('matchType').innerText = category;
+                document.querySelectorAll('.dynamic-cat').forEach(el => el.innerText = category);
+            }, 3000);
+        }
+
+        function viewInvestorList() {
+            document.getElementById('aiStep3').style.display = "none";
+            document.getElementById('aiStep4').style.display = "block";
+        }
+
+        // 6. PROFILE SETUP DEMO LOGIC
+        function openProfileModal() {
+            document.getElementById('profileModal').style.display = "flex";
+            document.getElementById('bar1').style.width = "0%";
+            document.getElementById('bar2').style.width = "0%";
+            document.getElementById('check1').style.opacity = "0";
+            document.getElementById('check2').style.opacity = "0";
+            document.getElementById('profileSuccess').style.display = "none";
+            document.getElementById('startDemoBtn').style.display = "block";
+        }
+        function closeProfileModal() { document.getElementById('profileModal').style.display = "none"; }
+        function runProfileDemo() {
+            document.getElementById('startDemoBtn').style.display = "none";
+            document.getElementById('bar1').style.width = "100%";
+            setTimeout(() => {
+                document.getElementById('check1').style.opacity = "1";
+                setTimeout(() => {
+                    document.getElementById('bar2').style.width = "100%";
+                    setTimeout(() => {
+                        document.getElementById('check2').style.opacity = "1";
+                        document.getElementById('profileSuccess').style.display = "block";
+                    }, 600);
+                }, 500);
+            }, 600);
+        }
+
+        // 7. IMPACT TRACKER DEMO LOGIC
+        function openImpactModal() {
+            document.getElementById('impactModal').style.display = "flex";
+            document.getElementById('barA').style.height = "0%";
+            document.getElementById('barB').style.height = "0%";
+            document.getElementById('barC').style.height = "0%";
+            document.getElementById('barD').style.height = "0%";
+            document.querySelectorAll('.bar-value').forEach(el => el.style.opacity = '0');
+            document.getElementById('jobCount').innerText = "0";
+
+            setTimeout(() => {
+                document.getElementById('barA').style.height = "15%";
+                document.getElementById('barB').style.height = "35%";
+                document.getElementById('barC').style.height = "60%";
+                document.getElementById('barD').style.height = "90%";
+                setTimeout(() => {
+                    document.querySelectorAll('.bar-value').forEach(el => el.style.opacity = '1');
+                    document.getElementById('jobCount').innerText = "4";
+                }, 1000);
+            }, 300);
+        }
+        function closeImpactModal() { document.getElementById('impactModal').style.display = "none"; }
+
+        // 8. REAL SIGNUP LOGIC
+        function openRealSignup() {
+            closeProfileModal(); // Close demo if open
+            document.getElementById('realSignupModal').style.display = "flex";
+            document.getElementById('signupForm').style.display = "block";
+            document.getElementById('signupSuccess').style.display = "none";
+        }
+        function closeRealSignup() { document.getElementById('realSignupModal').style.display = "none"; }
+        function submitRealSignup() {
+            document.getElementById('signupForm').style.display = "none";
+            document.getElementById('signupSuccess').style.display = "block";
+        }
+
+        // 9. INVESTOR PORTAL LOGIC
+        function openInvestorModal() {
+            document.getElementById('investorModal').style.display = "flex";
+            document.getElementById('investorForm').style.display = "block";
+            document.getElementById('investorSuccess').style.display = "none";
+        }
+        function closeInvestorModal() { document.getElementById('investorModal').style.display = "none"; }
+        function submitInvestor() {
+            document.getElementById('investorForm').style.display = "none";
+            document.getElementById('investorSuccess').style.display = "block";
+        }
+
+        // 10. LEGAL MODALS LOGIC
+        function openPrivacy() { document.getElementById('privacyModal').style.display = "flex"; }
+        function closePrivacy() { document.getElementById('privacyModal').style.display = "none"; }
+        function openTerms() { document.getElementById('termsModal').style.display = "flex"; }
+        function closeTerms() { document.getElementById('termsModal').style.display = "none"; }
+
+        // Close Modals on Outside Click
+        window.onclick = function(event) {
+            const modals = ['aiModal', 'profileModal', 'impactModal', 'realSignupModal', 'investorModal', 'privacyModal', 'termsModal', 'videoModal'];
+            modals.forEach(id => {
+                if (event.target == document.getElementById(id)) {
+                    document.getElementById(id).style.display = "none";
+                    if(id == 'videoModal') document.getElementById('promoVideo').src = ""; // Stop video
+                }
+            });
+        }
+
+        // 11. REVEAL ANIMATIONS
+        window.addEventListener('load', () => {
+            const reveals = document.querySelectorAll('.reveal');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('active'); });
+            }, { threshold: 0.1 });
+            reveals.forEach(reveal => observer.observe(reveal));
+        });
+    </script>
+</body>
+</html>
